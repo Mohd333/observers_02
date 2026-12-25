@@ -97,10 +97,10 @@ table.pt tbody tr:nth-child(even) td{background:#f5f7f8}
 <div id="out" class="hide"></div>
 <script>
 /* ================== الإعدادات العامة ================== */
-const APP_VER='2.3.3';           // رقم الإصدار — حدّثه مع version.json
-const KEY='observersApp1';        // مفتاح حفظ هذه الأداة
-const SRC_KEY='examApp2';         // مفتاح الأداة الأم (قراءة فقط)
-const MAIN_URL='https://mohd333.github.io/lijan_aliaikhtibarat/';
+const APP_VER='2.3.4';           // رقم الإصدار — حدّثه مع version.json
+const KEY='observersApp1_02';        // مفتاح حفظ هذه الأداة
+const SRC_KEY='examApp2_02';         // مفتاح الأداة الأم (قراءة فقط)
+const MAIN_URL='https://mohd333.github.io/lijan_aliaikhtibarat_02/';
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -472,7 +472,7 @@ function distIssues(s,ctx){const D=O.dist[s.k],L=[];if(!D)return [];const R=O.ru
   const b=BM[id]?.[s.k];if(b?.hard)L.push(['e',`${t.name} في «${cn}» مُفرّغ (${b.why})`]);else if(b)L.push(['w',`${t.name} في «${cn}» مستدعى من ${b.why}`]);
   if(!R.twoPeriods.on)S.filter(x=>x.d===s.d&&x.k!==s.k&&inSlot(x.k,id)).forEach(x=>L.push(['w',`${t.name} مكلف أيضاً في الفترة ${perName(x.period)} من اليوم نفسه`]));
   if(c){if((CF(c.id).fixed||[]).includes(id)){L.push(['i',`📌 ${t.name} مثبت على «${cn}»`]);return}
-   if(R.ownClass.on&&teachesComm(t,c))L.push(['i',`${t.name} يلاحظ «${cn}» وطلابها من الفصول التي يدرّسها`]);
+   if(R.ownClass.on&&(c.ssecs||[]).length<=2&&teachesComm(t,c))L.push(['i',`${t.name} يلاحظ «${cn}» وطلابها من الفصول التي يدرّسها`]);
    if(S.filter(x=>x.di===s.di-1).some(x=>(O.dist[x.k]?.a?.[c.id]||[]).includes(id)))L.push(['i',`${t.name} يلاحظ «${cn}» نفسها في اليوم السابق`])}};
  cs.forEach(c=>{if(!D.a[c.id])L.push(['w',`«${cName(c)}» لم تُوزَّع (لجنة جديدة أو تغيّر إعدادها) — أعد توزيع الفترة أو أضف لها ملاحظاً`])});
  Object.entries(D.a).forEach(([cid,ids])=>{const c=O.src.comms.find(x=>x.id===cid),cn=c?cName(c):'لجنة محذوفة';
